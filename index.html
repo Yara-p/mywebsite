@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8b1ff'/%3E%3Cpath d='M8 7L16 17L24 7M16 17V26' fill='none' stroke='%230c1022' stroke-width='4'/%3E%3C/svg%3E">
     <title>Yangwenyu (Yara) Peng | Data Scientist</title>
-    <meta name="description" content="Yara Peng’s data science portfolio. Explore FirmScope, MedTrack, retinal imaging research and people analytics at Workhuman.">
+    <meta name="description" content="Yara Peng is a data scientist with a background in credit analysis. She builds NLP and machine learning tools for people analytics, finance and healthcare.">
     <style>
         * { box-sizing: border-box; margin: 0; }
         :root {
@@ -46,6 +46,8 @@
         h1 span { background: linear-gradient(110deg,#9aabff,#efb1fd); background-clip: text; color: transparent; }
         p, li { color: var(--copy); }
         header p { font-size: clamp(1.05rem,1.45vw,1.23rem); max-width: 53ch; }
+        header p + p { margin-top: 14px; }
+        header strong { color: var(--ink); }
         .actions { margin-top: 30px; gap: 22px; }
         .actions .button { padding: 12px 21px; border-radius: 9px; color: #0c1022; background: #bcb5ff; }
         a[href^="https"]::after {
@@ -76,21 +78,19 @@
         article summary::after, .earlier summary::after { content: "+"; float: right; color: var(--accent); }
         article [open] summary::after, .earlier[open] summary::after { content: "−"; }
         .category { color: var(--accent); margin: 36px 0 8px; font-size: 1.1rem; }
-        .earlier, .expandable-item { border-bottom: 1px solid var(--line); }
+        .earlier { border-bottom: 1px solid var(--line); }
         .earlier summary { padding-block: 14px; }
-        .earlier p, .item-content { margin-bottom: 24px; max-width: 80ch; }
+        .earlier p { margin-bottom: 24px; max-width: 80ch; }
         .earlier a { white-space: nowrap; }
-        .item-header { padding: 24px 0; display: flex; justify-content: space-between; gap: 12px; }
-        .item-title-group strong, .company-location, .team-info, .date { display: block; }
-        .item-title-group strong { font-size: 1.32rem; margin-bottom: 6px; }
-        .team-info, .date, footer { color: #b9c0d7; font-size: .91rem; }
-        .expand-icon { display: inline-block; color: var(--accent); font-size: 1.6rem; }
-        details[open] .expand-icon { transform: rotate(180deg); }
-        .skills-tags { display: flex; gap: 8px; flex-wrap: wrap; }
-        .skill-badge { color: #d5d5ff; background: #acacff17; padding: 2px 10px; border-radius: 6px; font-size: .85rem; }
-        ul { padding-left: 21px; }
-        li { margin-bottom: 9px; }
-        li::marker { color: var(--accent); }
+        .roles { padding: 0; list-style: none; }
+        .roles li {
+            display: flex; justify-content: space-between; gap: 24px; align-items: baseline;
+            padding: 18px 0; border-bottom: 1px solid var(--line);
+        }
+        .roles li:last-child { border-bottom: none; }
+        .roles strong { font-size: 1.12rem; color: var(--ink); }
+        .roles span { text-align: right; }
+        .date, footer { color: #b9c0d7; font-size: .91rem; }
         .education-image { display: block; width: 100%; height: 150px; object-fit: cover; }
         .education-item { align-self: stretch; }
         .education-content { padding: 22px; }
@@ -99,7 +99,7 @@
         #skills h3 { font-size: 1.15rem; margin: 10px 0; color: var(--accent); }
         #skills .grid { gap: 28px; }
         #contact { padding-bottom: 78px; }
-        #contact .actions { margin-top: 0; }
+        #contact p { max-width: 65ch; }
         footer { border-top: 1px solid var(--line); }
         @media (max-width: 960px) {
             .grid, .education-grid { grid-template-columns: 1fr; }
@@ -121,9 +121,8 @@
             .actions a { font-size: .88rem; }
             section { padding-block: 36px; }
             #skills .grid { grid-template-columns: 1fr; }
-            .item-header { flex-direction: column; }
-            .date { float: left; }
-            .expand-icon { line-height: .7; }
+            .roles li { flex-direction: column; gap: 5px; }
+            .roles span { text-align: left; }
             .education-item { display: block; }
             .education-image { height: 165px; }
             #contact { text-align: center; }
@@ -133,6 +132,7 @@
             .links a { font-size: .82rem; }
             .bar { width: 95%; }
             .actions { gap: 12px; }
+            header .actions { display: grid; grid-template-columns: auto auto; gap: 15px 25px; }
         }
     </style>
 </head>
@@ -155,9 +155,11 @@
             <div>
                 <div class="label">Data scientist · Reno, NV</div>
                 <h1>Yara <span>Peng</span></h1>
-                <p>I build tools that help people trace a result back to its source, from a figure in an SEC filing to a value on a lab report. At Workhuman, I studied how employees give recognition. At Northeastern, I studied how AI models interpret retinal scans.</p>
+                <p>I’m a data scientist with a background in finance. I build AI tools for people who need to verify the numbers before they act on them.</p>
+                <p>I designed <strong>FirmScope</strong> so investors can trace valuations back to SEC filings. With <strong>MedTrack</strong>, families can check each lab result against the original report before saving it.</p>
                 <div class="actions">
                     <a href="#projects" class="button">View projects ↓</a>
+                    <a href="mailto:youngyangpeng@gmail.com">Email me</a>
                     <a href="https://github.com/Yara-p">GitHub</a>
                     <a href="https://www.linkedin.com/in/yarap/">LinkedIn</a>
                 </div>
@@ -173,10 +175,10 @@
                         <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M5 6v40h42M11 38v-9h6v9zm13 0V23h6v15zm13 0V18h6v20zM10 22l11-9 8 3L44 5m-9 0h9v9"/></svg>
                     </div>
                     <h3>FirmScope</h3>
-                    <p>I built a research app that screens US stocks and corporate bonds with 10 customizable strategies. Investors can follow each figure back to the original SEC filing.</p>
+                    <p>I designed 10 customizable strategies for screening US stocks and corporate bonds. FirmScope lets investors check each valuation by tracing its inputs to the original SEC filings.</p>
                     <details>
                         <summary>How I checked the numbers</summary>
-                        <p>Code calculates valuations and flags risks. A language model extracts passages about the business and its risks. The app drops any quotation it cannot match to the filing.</p>
+                        <p>I wrote rules to calculate valuations and flag risks. I used a language model to extract passages from filings and added a check that rejects any quote missing from the original text.</p>
                         <p>Of 483 checks across four companies, 458 matched and 23 differed because the calculations used different definitions. I flagged the remaining two for review.</p>
                         <p>Python · FastAPI · SEC XBRL · React · Claude</p>
                     </details>
@@ -187,11 +189,11 @@
                         <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="9" y="5" width="34" height="42" rx="5"/><path d="M21 14h10m-5-5v10M3 30h14l4-6 5 13 6-12 3 5h14M17 41h18"/></svg>
                     </div>
                     <h3>MedTrack</h3>
-                    <p>I built a local app that turns lab reports into a family health history. It reads photos and PDFs, plots changes over time and keeps medical records on the home computer.</p>
+                    <p>I built MedTrack so families can track lab results over time without uploading medical records to the cloud. Reviewers accepted 96% of 575 values the app extracted from reports.</p>
                     <details>
-                        <summary>How review works</summary>
-                        <p>Each value links to the source row. Code checks numbers and converts units. A person confirms each result before the app saves it.</p>
-                        <p>Seven people used the app. Reviewers accepted 96% of 575 extracted values.</p>
+                        <summary>How I caught extraction errors</summary>
+                        <p>I linked every value to its source row so users can check it before saving. I also added checks for unit conversions, including cases where the result and reference range use different units.</p>
+                        <p>Seven people used MedTrack to manage their records. The app reads photos and PDFs and generates trend charts and six-month summaries.</p>
                         <p>FastAPI · SQLite · PaddleOCR · Ollama · ECharts</p>
                     </details>
                 </article>
@@ -201,31 +203,19 @@
                         <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M2 26Q26-5 50 26Q26 57 2 26Z"/><circle cx="26" cy="26" r="12"/><circle cx="26" cy="26" r="5"/><path d="M26 4v5M11 8l4 5M41 8l-4 5M26 43v5"/></svg>
                     </div>
                     <h3>Retinal imaging</h3>
-                    <p>I combined 3D OCT scans, retinal photographs and clinical data to classify diabetic macular edema and diabetic retinopathy. The best model reached a cross-validated AUC of 0.994 ± 0.003.</p>
+                    <p>I developed a model to classify two complications of diabetes from retinal scans, photographs and clinical data. It reached a cross-validated AUC of 0.994 ± 0.003.</p>
                     <details>
-                        <summary>What the model saw</summary>
-                        <p>I compared three ways to combine the data. Cross-attention performed best. I then compared model attention and Grad-CAM maps with retinal biomarkers marked by experts and found statistically significant alignment.</p>
+                        <summary>How I validated the model</summary>
+                        <p>I tested three ways to combine 3D OCT scans, retinal photographs and clinical data to classify diabetic macular edema and diabetic retinopathy. Cross-attention performed best.</p>
+                        <p>To check which parts of each scan influenced the prediction, I compared attention and Grad-CAM maps with retinal biomarkers marked by experts. The alignment was statistically significant.</p>
                         <a href="https://github.com/Yara-p/Thesis-Interactive-Web/blob/main/Thesis.pdf">Read the thesis on GitHub</a>
                     </details>
                 </article>
             </div>
-            <h3 class="category">People analytics</h3>
-            <details class="earlier">
-                <summary>Message topic alignment</summary>
-                <p>I paired BERTopic with Claude to group recognition messages by theme. A Dockerized Flask dashboard let reviewers compare predicted and assigned labels, inspect examples and download results.</p>
-            </details>
-            <details class="earlier">
-                <summary>Employee satisfaction surveys</summary>
-                <p>I reduced more than 120 recognition features to 26 predictors. Structural equation models in R showed the strongest indirect association with satisfaction when leaders acknowledged team success.</p>
-            </details>
-            <details class="earlier">
-                <summary>Recognition and Net Promoter Score</summary>
-                <p>Among over 15,000 survey responses, employees who had both received and redeemed recognition in the previous 90 days had a 76% promoter rate, five percentage points above the comparison group.</p>
-            </details>
             <h3 class="category">Healthcare and public health</h3>
             <details class="earlier">
                 <summary>Cross-modal learning for melanoma detection</summary>
-                <p>Deep learning pipeline for skin cancer detection that fuses visual features from 40 GB of dermatological images with patient questionnaire data using Vision Transformers and BERT. Applied knowledge distillation and INT8 quantization to compress the model by 75% while maintaining competitive accuracy.</p>
+                <p>I combined skin images with patient questionnaires to detect melanoma. I reduced model size by 75% using knowledge distillation and 8-bit quantization.</p>
             </details>
             <details class="earlier">
                 <summary>Seizure classification with EEG</summary>
@@ -233,7 +223,7 @@
             </details>
             <details class="earlier">
                 <summary>Hospital emergency response system</summary>
-                <p>Hybrid database system for hospital emergency workflows using MySQL for structured transactional data and MongoDB for unstructured clinical notes and medical histories. Integrated Python scripts to analyze emergency department resource utilization patterns including staff allocation, bed occupancy, and patient throughput. <a href="https://github.com/Yara-p/Hospital-Emergency-Response-System-Data-Modeling-and-Integration">View on GitHub</a></p>
+                <p>I connected patient records in MySQL with clinical notes in MongoDB and built Python reports to show how emergency departments use staff and beds as patient volume changes. <a href="https://github.com/Yara-p/Hospital-Emergency-Response-System-Data-Modeling-and-Integration">View on GitHub</a></p>
             </details>
             <details class="earlier">
                 <summary>US labor force and suicide rates</summary>
@@ -242,148 +232,20 @@
             <h3 class="category">Business analytics</h3>
             <details class="earlier">
                 <summary>Customer segmentation analytics</summary>
-                <p>RFM analysis and K-Means clustering on eCommerce transaction data to identify distinct customer segments based on purchasing behavior. Developed data-driven marketing recommendations for customer retention and revenue optimization. <a href="https://github.com/Yara-p/ECommerce-Data-Analysis">View on GitHub</a></p>
+                <p>I grouped customers by how recently and frequently they bought products and how much they spent. I used those segments to recommend retention strategies for each group. <a href="https://github.com/Yara-p/ECommerce-Data-Analysis">View on GitHub</a></p>
             </details>
 
         </section>
         <section id="experience">
             <h2>Professional experience</h2>
-
-            <details class="expandable-item" open>
-                <summary class="item-header">
-                    <span class="item-title-group">
-                        <strong>Data Scientist Co-op</strong>
-                        <span class="company-location">Workhuman | Boston, MA</span>
-                        <span class="team-info">WHiQ Intelligent Analytics Team</span>
-                        <span class="skills-tags" style="margin-top: 12px;">
-                            <span class="skill-badge">Python</span>
-                            <span class="skill-badge">SQL</span>
-                            <span class="skill-badge">AWS</span>
-                            <span class="skill-badge">Docker</span>
-                            <span class="skill-badge">NLP</span>
-                            <span class="skill-badge">LLM</span>
-                            <span class="skill-badge">Flask</span>
-                            <span class="skill-badge">R</span>
-                        </span>
-                    </span>
-                    <span style="text-align: right;">
-                        <span class="date">Jan 2025 - Jul 2025</span>
-                        <span class="expand-icon">⌄</span>
-                    </span>
-                </summary>
-                <div class="item-content">
-                    <ul>
-                        <li>I built a Flask app that compared the topics employees selected with what they wrote in more than 100,000 recognition messages. Teams could inspect mismatches by department and region.</li>
-                        <li>I used Claude on AWS Bedrock to group recurring themes. For simpler labels, SetFit trained 10 times faster than full fine-tuning with just 8–16 labeled examples.</li>
-                        <li>I added prompt caching, adaptive batching and checkpoints so interrupted jobs could resume without repeating completed requests.</li>
-                        <li>I analyzed over 15,000 Net Promoter Score responses, modeled employee satisfaction in R and moved turnover queries to AWS Athena.</li>
-                    </ul>
-                </div>
-            </details>
-
-            <details class="expandable-item">
-                <summary class="item-header">
-                    <span class="item-title-group">
-                        <strong>Teaching Assistant</strong>
-                        <span class="company-location">Northeastern University | Boston, MA</span>
-                        <span class="team-info">Data Management for Analytics & Engineering Probability and Statistics</span>
-                        <span class="skills-tags" style="margin-top: 12px;">
-                            <span class="skill-badge">SQL</span>
-                            <span class="skill-badge">Python</span>
-                            <span class="skill-badge">Statistics</span>
-                            <span class="skill-badge">Database Design</span>
-                        </span>
-                    </span>
-                    <span style="text-align: right;">
-                        <span class="date">Jan 2024 - Dec 2024</span>
-                        <span class="expand-icon">⌄</span>
-                    </span>
-                </summary>
-                <div class="item-content">
-                    <ul>
-                        <li>Mentored 80+ graduate students on MySQL & NoSQL design, querying, and Python integration in Data Management for Analytics.</li>
-                        <li>Guided 30+ undergraduate students on probability, hypothesis testing, and statistical inference in Engineering Probability & Statistics.</li>
-                    </ul>
-                </div>
-            </details>
-
-            <details class="expandable-item">
-                <summary class="item-header">
-                    <span class="item-title-group">
-                        <strong>Business Research Analyst</strong>
-                        <span class="company-location">Dun & Bradstreet | Hong Kong</span>
-                        <span class="team-info">Credit Reports & Analysis Team</span>
-                        <span class="skills-tags" style="margin-top: 12px;">
-                            <span class="skill-badge">SQL</span>
-                            <span class="skill-badge">Financial Analysis</span>
-                            <span class="skill-badge">Risk Assessment</span>
-                        </span>
-                    </span>
-                    <span style="text-align: right;">
-                        <span class="date">Aug 2022 - Jun 2023</span>
-                        <span class="expand-icon">⌄</span>
-                    </span>
-                </summary>
-                <div class="item-content">
-                    <ul>
-                        <li>Improved regional data accuracy by 15% using SQL joins, constraints, and deduplication logic to align DUNS identifiers and parent-subsidiary mappings.</li>
-                        <li>Prepared credit reports using financial models, compliance checks and interviews with executives.</li>
-                        <li>Collected and structured executive and operator data for an award-winning analysis of Macau’s casino industry.</li>
-                    </ul>
-                </div>
-            </details>
-
-            <details class="expandable-item">
-                <summary class="item-header">
-                    <span class="item-title-group">
-                        <strong>Financial Products Analyst</strong>
-                        <span class="company-location">Bank of Changsha | Changsha, China</span>
-                        <span class="team-info">Operations Team</span>
-                        <span class="skills-tags" style="margin-top: 12px;">
-                            <span class="skill-badge">Excel</span>
-                            <span class="skill-badge">VBA</span>
-                            <span class="skill-badge">Financial Modeling</span>
-                        </span>
-                    </span>
-                    <span style="text-align: right;">
-                        <span class="date">Jul 2020 - May 2021</span>
-                        <span class="expand-icon">⌄</span>
-                    </span>
-                </summary>
-                <div class="item-content">
-                    <ul>
-                        <li>Developed VBA-based financial product comparison tool enabling risk-adjusted return analysis for client portfolios.</li>
-                        <li>Designed portfolios for over 100 clients based on cash flow, risk tolerance and goals. Assets under management grew 25% in six months.</li>
-                    </ul>
-                </div>
-            </details>
-
-            <details class="expandable-item">
-                <summary class="item-header">
-                    <span class="item-title-group">
-                        <strong>M&amp;A Valuation Analyst Intern</strong>
-                        <span class="company-location">Infore Zoomlion Environmental Industry Co. | Changsha, China</span>
-                        <span class="team-info">Overseas Finance</span>
-                        <span class="skills-tags" style="margin-top: 12px;">
-                            <span class="skill-badge">Excel</span>
-                            <span class="skill-badge">DCF Modeling</span>
-                            <span class="skill-badge">Valuation</span>
-                        </span>
-                    </span>
-                    <span style="text-align: right;">
-                        <span class="date">Dec 2018 - Feb 2019</span>
-                        <span class="expand-icon">⌄</span>
-                    </span>
-                </summary>
-                <div class="item-content">
-                    <ul>
-                        <li>Built DCF and comparable company valuation models to quantify M&A synergies for cross-border SOE transaction.</li>
-                        <li>Conducted financial due diligence (revenue projections, synergies, working capital) to inform internationalization strategy.</li>
-                    </ul>
-                </div>
-            </details>
+            <ul class="roles">
+                <li><strong>Data Scientist Co-op</strong><span>Workhuman</span></li>
+                <li><strong>Teaching Assistant</strong><span>Northeastern University</span></li>
+                <li><strong>Business Research Analyst</strong><span>Dun &amp; Bradstreet</span></li>
+                <li><strong>Financial Products Analyst</strong><span>Bank of Changsha</span></li>
+                <li><strong>M&amp;A Valuation Analyst Intern</strong><span>Infore Zoomlion Environmental Industry Co.</span></li>
+            </ul>
         </section>
-
 
         <section id="education">
             <h2>Education</h2>
@@ -438,6 +300,7 @@
         </section>
         <section id="contact">
             <h2>Let’s connect</h2>
+            <p>I’m looking for data scientist roles in applied machine learning, natural language processing and people analytics. If you’re hiring, I’d love to hear what your team is working on.</p>
             <div class="actions">
                 <a href="mailto:youngyangpeng@gmail.com" class="button">Email Yara</a>
                 <a href="https://github.com/Yara-p">GitHub</a>
