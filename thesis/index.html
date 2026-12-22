@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retinal imaging · Interactive thesis | Yara Peng</title>
+<meta name="description" content="Compare retinal imaging models from Yara Peng’s master’s thesis and explore how a model’s attention changed between two visits.">
+<style>
+* { box-sizing: border-box }
+body { margin:0; color:#f8f8ff; background:#0c1022; font:16px/1.65 system-ui,sans-serif; color-scheme:dark }
+main { width:min(92%,1000px); margin:auto; padding:24px 0 70px }
+nav,.actions,.controls { display:flex; gap:12px 22px; align-items:center; flex-wrap:wrap }
+nav { justify-content:space-between; border-bottom:1px solid #ffffff30; padding-bottom:20px }
+a[href^="https"]:not([download])::after { content:"↑"; display:inline-block; transform:rotate(45deg); margin-left:5px }
+@media(min-width:980px){#models{display:grid;grid-template-columns:repeat(4,1fr)} #models button{height:100%}}
+a { color:#c7c0ff; text-underline-offset:4px }
+h1,h2 { letter-spacing:-.04em; line-height:1.13; margin:12px 0 18px; text-wrap:balance }
+h1 { font-size:clamp(2.15rem,5vw,3.8rem) }
+h2 { font-size:clamp(1.6rem,3vw,2rem) }
+p,figcaption { color:#c2cbe1; max-width:78ch }
+.label { font:600 .78rem/1.6 monospace; letter-spacing:.1em; text-transform:uppercase; color:#dbb3ff; margin-top:46px }
+section { margin-top:40px; border-top:1px solid #ffffff26; padding-top:28px }
+button,.primary { display:inline-block; background:#161d35; font:600 .95rem/1.35 system-ui; color:white; padding:11px 15px; border:1px solid #5c6282; cursor:pointer; border-radius:9px; text-decoration:none }
+button[aria-pressed=true],.primary { background:#c0b8ff; color:#0c1022; border-color:transparent }
+button:hover,.primary:hover { border-color:white }
+:focus-visible { outline:3px solid #84e1ff; outline-offset:4px }
+.controls { gap:8px; margin:22px 0 }
+.actions { margin:24px 0 }
+#results { border:1px solid #ffffff26; background:#151b33; border-radius:16px; padding:clamp(14px,3vw,28px) }
+#results h3 { margin:0 }
+#results p { margin:6px 0 }
+dl { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:20px 0 0 }
+dt { color:#c2cbe1; font-size:.88rem }
+dd { color:#86e5d4; font-size:clamp(1.1rem,2.2vw,1.5rem); font-weight:650; margin:0 }
+.note { font-size:.9rem }
+figure { margin:0 }
+img { display:block; width:100%; border-radius:12px }
+figcaption { margin:14px 0 24px }
+@media(max-width:780px){dl{grid-template-columns:1fr 1fr} nav{font-size:.9rem} button{font-size:.88rem;padding:10px}}
+@media(max-width:420px){dd{font-size:1rem} dl{gap:12px 6px} dt{font-size:.77rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../#projects">← Yara Peng’s projects</a><a href="https://github.com/Yara-p/Thesis-Interactive-Web">RetinAI on GitHub</a></nav>
+<header>
+<p class="label">Northeastern University · Master’s thesis · April 2026</p>
+<h1>What can a model see in a retinal scan?</h1>
+<p>I tested how well machine learning models distinguish diabetic macular edema (DME) from diabetic retinopathy (DR). Explore the published results and see which parts of a scan influenced the model. This page uses research examples only and cannot evaluate new scans.</p>
+<div class="actions">
+<a class="primary" href="https://raw.githubusercontent.com/Yara-p/Thesis-Interactive-Web/main/Thesis.pdf" download>Download thesis (PDF) ↓</a>
+<a href="https://github.com/Yara-p/Thesis-Interactive-Web/blob/main/Thesis.pdf">Read online</a>
+</div>
+</header>
+<section>
+<h2>Which inputs worked best?</h2>
+<p>Select an input combination to see its best-performing model. Optical coherence tomography (OCT) captures the retina in cross-section. A fundus photograph shows its surface. Clinical measurements add information about visual acuity and retinal thickness.</p>
+<div class="controls" id="models" role="group" aria-label="Model inputs"></div>
+<div id="results" aria-live="polite">
+<h3 id="model"></h3><p id="inputs"></p>
+<dl>
+<div><dt>Mean CV AUC ± SD</dt><dd id="auc"></dd></div>
+<div><dt>Out-of-fold AUC</dt><dd id="oof"></dd></div>
+<div><dt>Balanced accuracy</dt><dd id="acc"></dd></div>
+<div><dt>Sensitivity / specificity</dt><dd id="sens"></dd></div>
+</dl>
+</div>
+<p class="note">Source · Table 4.1, page 17. I used five-fold cross-validation on 96 eyes, keeping all visits from each eye together. Higher AUC means better separation between groups. The model with the highest mean AUC also had the highest out-of-fold AUC.</p>
+</section>
+<section>
+<h2>Where did the model focus?</h2>
+<p>Switch between two visits for the same eye. The colored overlays show which regions influenced the 3D ResNet-18 model. The chart beneath each scan compares that signal with expert annotations.</p>
+<div class="controls" id="visits" role="group" aria-label="Study visit"></div>
+<figure>
+<a id="full" href="visit-1.png"><img id="scan" src="visit-1.png" width="1378" height="915" style="height:auto" alt="Visit 1 retinal scan and model saliency"></a>
+<figcaption id="caption" aria-live="polite"></figcaption>
+</figure>
+<a id="zoom" href="visit-1.png">View full-size figure</a>
+</section>
+<section>
+<h2>Research and code</h2>
+<p>Yangwenyu Peng, <cite>Explainable Multi-Modal Learning for Diabetic Macular Edema and Diabetic Retinopathy Classification</cite>. M.S. in Data Analytics Engineering, Northeastern University, 2026.</p>
+<div class="actions"><a href="https://github.com/Yara-p/Thesis-Interactive-Web/tree/main/Core%20py%20files">Python application</a>
+<a href="https://github.com/Yara-p/Thesis-Interactive-Web/blob/main/full_training_pipeline.ipynb">Training notebook</a>
+<a href="https://github.com/Yara-p/Thesis-Interactive-Web/blob/main/static/index.html">Web interface source</a></div>
+</section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+// Values transcribed from Table 4.1. Each row is the best configuration for those inputs.
+const models = [
+ ['Clinical','Linear model','Clinical measurements','0.868 ± 0.083','0.821','75.2%','78.1% / 69.7%'],
+ ['Fundus','RETFound-Fundus','Fundus photograph','0.751 ± 0.047','0.743','67.2%','84.4% / 50.0%'],
+ ['2D OCT','RETFound','2D OCT slices','0.979 ± 0.005','0.979','96.4%','95.6% / 97.0%'],
+ ['2D OCT + fundus','RETFound + RETFound-Fundus','2D OCT slices and fundus photograph','0.985 ± 0.005','0.984','95.7%','96.1% / 95.6%'],
+ ['2D OCT + fundus + clinical','RETFound + RETFound-Fundus','2D OCT slices, fundus photograph and clinical measurements','0.989 ± 0.005','0.985','95.4%','95.3% / 95.6%'],
+ ['3D OCT','V-JEPA v2','3D OCT volume','0.986 ± 0.018','0.985','94.4%','93.2% / 95.5%'],
+ ['3D OCT + fundus','V-JEPA v2 + RETFound-Fundus','3D OCT volume and fundus photograph','0.991 ± 0.012','0.981','92.2%','96.2% / 88.5%'],
+ ['3D OCT + fundus + clinical','3D ResNet-18 (Kinetics) + RETFound-Fundus','3D OCT volume, fundus photograph and clinical measurements','0.994 ± 0.003','0.989','95.8%','94.5% / 96.8%']
+];
+const visits = [
+ ['Visit 1','visit-1.png','Figure 4.1 · The model focused on a band near the center of the retina, where experts marked several signs of disease.'],
+ ['Visit 7','visit-7.png','Figure 4.2 · After treatment, several markers had faded or disappeared. The model’s attention spread across the scan and the central peak flattened.']
+];
+function controls(group,rows,initial,show) {
+ const container = byId(group);
+ function select(i) {
+   Array.from(container.children).forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+   show(rows[i]);
+ }
+ rows.forEach(([label],i)=>{
+   const button=document.createElement('button');
+   button.textContent=label;
+   button.addEventListener('click',()=>select(i));
+   container.append(button);
+ });
+ select(initial);
+}
+controls('models',models,7,row=>{
+ ['model','inputs','auc','oof','acc','sens'].forEach((key,i)=>byId(key).textContent=row[i+1]);
+});
+controls('visits',visits,0,([visit,file,caption])=>{
+ byId('scan').src=file;
+ byId('scan').alt=visit+' retinal scan with Grad-CAM overlays and biomarker annotations';
+ byId('full').href=byId('zoom').href=file;
+ byId('caption').textContent=caption;
+});
+</script>
+</body>
+</html>

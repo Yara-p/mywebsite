@@ -50,7 +50,7 @@
         header strong { color: var(--ink); }
         .actions { margin-top: 30px; gap: 22px; }
         .actions .button { padding: 12px 21px; border-radius: 9px; color: #0c1022; background: #bcb5ff; }
-        a[href^="https"]::after {
+        a[href^="https"]:not([download])::after {
             content: "↑"; display: inline-block; transform: rotate(45deg); margin-left: 5px;
         }
         .button:hover { background: #e6d9ff; }
@@ -72,7 +72,12 @@
         article h3 { font-size: 1.68rem; letter-spacing: -.03em; }
         article p, .education-content p { margin-top: 12px; }
         article summary { color: var(--hue); margin-top: 18px; font-weight: 600; }
-        article a { display: inline-block; margin-top: 16px; }
+        .resources { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; margin-top: 18px; font-size: .94rem; }
+        .resources .open { padding: 8px 14px; border: 1px solid currentColor; border-radius: 8px; color: var(--hue, #b8b1ff); text-decoration: none; font-weight: 600; }
+        .resources .open:hover { color: #fff; background: #ffffff12; }
+        .dashboard { margin-block: 20px 28px; }
+        .dashboard h4 { font-size: 1.05rem; }
+        .dashboard p { margin-top: 6px; max-width: 78ch; }
         summary { cursor: pointer; list-style: none; }
         summary::-webkit-details-marker { display: none; }
         article summary::after, .earlier summary::after { content: "+"; float: right; color: var(--accent); }
@@ -208,9 +213,22 @@
                         <summary>How I validated the model</summary>
                         <p>I tested three ways to combine 3D OCT scans, retinal photographs and clinical data to classify diabetic macular edema and diabetic retinopathy. Cross-attention performed best.</p>
                         <p>To check which parts of each scan influenced the prediction, I compared attention and Grad-CAM maps with retinal biomarkers marked by experts. The alignment was statistically significant.</p>
-                        <a href="https://github.com/Yara-p/Thesis-Interactive-Web/blob/main/Thesis.pdf">Read the thesis on GitHub</a>
                     </details>
+                    <div class="resources">
+                        <a class="open" href="thesis/">Explore results →</a>
+                        <a href="https://raw.githubusercontent.com/Yara-p/Thesis-Interactive-Web/main/Thesis.pdf" download>Download thesis (PDF) ↓</a>
+                        <a href="https://github.com/Yara-p/Thesis-Interactive-Web">RetinAI on GitHub</a>
+                    </div>
                 </article>
+            </div>
+            <h3 class="category">Data visualization</h3>
+            <div class="dashboard">
+                <h4>US labor force and suicide rates</h4>
+                <p>I automated data preparation in Python and built a Tableau dashboard to compare suicide rates across states and demographic groups in the US workforce.</p>
+                <div class="resources">
+                    <a class="open" href="https://public.tableau.com/app/profile/young.peng8230/viz/USSuicideVisualizationWorkbook/GeographicalAnalysis">Open Tableau dashboard</a>
+                    <a href="https://github.com/Yara-p/US-Labor-Force-Suicide-Visualization">View on GitHub</a>
+                </div>
             </div>
             <h3 class="category">Healthcare and public health</h3>
             <details class="earlier">
@@ -224,10 +242,6 @@
             <details class="earlier">
                 <summary>Hospital emergency response system</summary>
                 <p>I connected patient records in MySQL with clinical notes in MongoDB and built Python reports to show how emergency departments use staff and beds as patient volume changes. <a href="https://github.com/Yara-p/Hospital-Emergency-Response-System-Data-Modeling-and-Integration">View on GitHub</a></p>
-            </details>
-            <details class="earlier">
-                <summary>US labor force and suicide rates</summary>
-                <p>I automated data preparation in Python and built a Tableau dashboard that lets readers explore geographic and demographic differences in suicide rates across the US workforce. <a href="https://github.com/Yara-p/US-Labor-Force-Suicide-Visualization">View on GitHub</a></p>
             </details>
             <h3 class="category">Business analytics</h3>
             <details class="earlier">
